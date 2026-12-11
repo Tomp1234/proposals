@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milo × Dechra</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/jpeg;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0233b9;--deep:#01226f;--sky:#70c5ff;--tint:#eef3fc;--paper:#f5f5f5;--ink:#212121;--soft:#4f545c;--mute:#808285;--line:#e0e2e6;--plum:#85006a;--ok:#1d7a46;--warn:#b25a00}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 28px}
+
+.hero{background:var(--blue);color:#fff;padding-bottom:150px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-220px;top:-260px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(112,197,255,.22),rgba(112,197,255,0) 68%)}
+.hero .wrap{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:13px;color:rgba(255,255,255,.85)}
+.lockup{display:flex;align-items:center;gap:16px}
+.milo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:19px;color:#fff}
+.milo img{width:24px;height:24px;border-radius:6px;display:block}
+.x{opacity:.7;font-size:13px}
+.lockup svg{height:44px;width:auto;display:block}
+h1{font-weight:500;font-size:56px;line-height:1.08;letter-spacing:-.02em;margin-top:58px;max-width:540px}
+.lede{font-size:17.5px;line-height:1.5;margin-top:20px;max-width:540px;color:rgba(255,255,255,.94)}
+
+.console{background:#fff;border-radius:2px;box-shadow:0 18px 50px rgba(1,34,111,.16);margin-top:-112px;position:relative;z-index:2;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:0 26px;gap:30px}
+.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;font:inherit;font-size:14.5px;color:var(--soft);padding:17px 0 15px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--blue);font-weight:500;border-color:var(--blue)}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pane{display:none;padding:26px 26px 22px}
+.pane.on{display:block}
+.q{font-size:14.5px;color:var(--soft);padding-bottom:12px}
+.q b{color:var(--ink);font-weight:500}
+.a{font-size:19px;line-height:1.42;color:var(--ink);max-width:830px}
+.a b{font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+th{text-align:left;font-weight:400;color:var(--mute);font-size:12.5px;padding:0 12px 7px 0;border-bottom:1px solid var(--ink)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{border-bottom:0;font-weight:500;border-top:1px solid var(--ink)}
+.soft{color:var(--soft)}
+.ok{color:var(--ok);font-weight:500}
+.warn{color:var(--warn);font-weight:500}
+.next{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px}
+.next b{color:var(--plum);font-weight:500}
+.srcs{font-size:12.5px;color:var(--mute);margin-top:12px}
+.bars{margin-top:20px;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:230px 1fr 48px;gap:12px;align-items:center;font-size:14px}
+.bar i{display:block;height:16px;background:var(--blue);border-radius:1px}
+.bar.flag i{background:var(--plum)}
+.bar.rest i{background:#b9c2d3}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.illus{margin-top:18px;border:1px solid var(--blue);border-left-width:4px;padding:11px 16px;font-size:13.5px;background:#fff;border-radius:2px}
+
+.viz{position:absolute;right:28px;top:112px;width:350px}
+.viz svg{width:100%;height:auto;display:block;overflow:visible}
+.viz text{font-family:Poppins,sans-serif;font-size:12.5px;fill:#fff}
+.viz .card{fill:rgba(255,255,255,.09);stroke:rgba(255,255,255,.5)}
+.viz .flow{fill:none;stroke:var(--sky);stroke-width:1.5;stroke-dasharray:3 7;animation:flow 1.6s linear infinite}
+.viz .out{fill:#fff;stroke:none}
+.viz .out+text{fill:var(--blue);font-weight:500;font-size:11.5px}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.bar-top{display:flex;align-items:center;gap:10px;padding:13px 26px;background:var(--deep);color:#fff;font-size:13px}
+.bar-top img{width:20px;height:20px;border-radius:5px}
+.bar-top .live{margin-left:auto;display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.8);font-size:12px}
+.bar-top .live:before{content:"";width:7px;height:7px;border-radius:50%;background:#5fe39a;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.scan{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--mute);padding-bottom:14px}
+.scan span{transition:color .25s}
+.scan span:before{content:"○ "}
+.scan span.hit{color:var(--blue)}
+.scan span.hit:before{content:"● "}
+.js .pane .ans{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.js .pane.done .ans{opacity:1;transform:none}
+.q b.typing:after{content:"";display:inline-block;width:2px;height:1em;background:var(--blue);margin-left:2px;vertical-align:-2px;animation:pulse 1s infinite}
+.go{appearance:none;font:inherit;font-size:13.5px;font-weight:500;background:var(--blue);color:#fff;border:0;border-radius:2px;padding:9px 16px;cursor:pointer;margin-top:12px}
+.go.ghost{background:none;color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);margin-left:8px}
+.go:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.draft{display:none;margin-top:14px;border:1px solid var(--line);border-left:3px solid var(--blue);background:var(--tint);padding:16px 18px;font-size:14px;border-radius:2px}
+.draft.on{display:block}
+.draft .meta{font-size:12.5px;color:var(--mute);margin-bottom:8px}
+.draft .state{font-size:13px;color:var(--ok);font-weight:500;margin-top:12px;display:none}
+.draft.sent .state{display:block}
+.draft.sent .go{display:none}
+.band{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:26px;background:#fff;border-radius:2px}
+.band>div{padding:20px 24px;border-left:1px solid var(--line)}
+.band>div:first-child{border-left:0}
+.band h3{color:var(--blue)}
+.band p{font-size:13.8px;color:var(--soft)}
+.case{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;margin-top:24px;align-items:start}
+.calc{background:#fff;border-radius:2px;padding:24px 26px;border-top:3px solid var(--blue)}
+.calc label{display:grid;grid-template-columns:1fr 60px;font-size:13.8px;margin-top:14px;align-items:baseline}
+.calc label:first-child{margin-top:0}
+.calc output{text-align:right;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
+.calc input{grid-column:1/-1;width:100%;accent-color:var(--blue);margin-top:6px}
+.res{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--ink)}
+.res b{display:block;font-size:30px;font-weight:500;line-height:1.1;letter-spacing:-.02em;color:var(--blue)}
+.res span{font-size:12.5px;color:var(--soft);display:block;margin-top:4px;line-height:1.4}
+.calc .fine{font-size:12px;color:var(--mute);margin-top:14px}
+.then h3{margin-top:16px}
+.then h3:first-child{margin-top:0}
+.then p{font-size:13.8px;color:var(--soft)}
+.then{border-top:1px solid var(--ink);padding-top:16px}
+.marks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+.marks div{background:var(--blue);color:#fff;border-radius:2px;padding:14px 16px;font-size:12.5px;line-height:1.35}
+.marks b{display:block;font-size:17px;font-weight:500;margin-bottom:2px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.viz .flow,.bar-top .live:before{animation:none}.rv{opacity:1;transform:none}}
+
+section{padding-top:60px}
+h2{font-weight:500;font-size:31px;line-height:1.18;letter-spacing:-.015em;max-width:820px}
+.intro{font-size:15.5px;margin-top:12px;max-width:760px;color:var(--soft)}
+.four,.three{display:grid;gap:26px;margin-top:22px;border-top:1px solid var(--ink)}
+.four{grid-template-columns:repeat(4,1fr)}
+.three{grid-template-columns:repeat(3,1fr)}
+.four>div,.three>div{padding-top:14px}
+h3{font-size:14.5px;font-weight:600;margin-bottom:5px}
+.four p,.three p{font-size:13.8px;color:var(--soft);line-height:1.5}
+.four .n{color:var(--blue);font-size:13px;font-weight:600;margin-bottom:6px}
+
+.sec{background:#fff;border-radius:2px;margin-top:24px;border-top:3px solid var(--blue)}
+.sec div{display:grid;grid-template-columns:270px 1fr;gap:24px;padding:15px 26px;border-bottom:1px solid var(--line);font-size:14.3px}
+.sec div:last-child{border-bottom:0}
+.sec dt{font-weight:500}
+.sec dd{color:var(--soft)}
+.sec dd b{color:var(--ink);font-weight:600}
+
+.deal{background:var(--blue);color:#fff;margin-top:60px;padding:46px 0 42px}
+.deal h2{color:#fff}
+.deal .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:24px;border-top:1px solid rgba(255,255,255,.4)}
+.deal .grid>div{padding-top:17px}
+.deal .big{font-size:40px;font-weight:500;line-height:1;letter-spacing:-.02em}
+.deal .big span{font-size:14px;font-weight:400;letter-spacing:0;color:rgba(255,255,255,.86)}
+.deal h3{margin-bottom:12px;font-weight:500}
+.deal ul{list-style:none;margin-top:14px;font-size:13.8px;line-height:1.45;color:rgba(255,255,255,.94)}
+.deal li{padding:7px 0;border-top:1px solid rgba(255,255,255,.22)}
+.deal .sum{font-size:14.3px;line-height:1.5;color:rgba(255,255,255,.96)}
+.deal .cta{margin-top:26px;font-size:14.5px}
+.deal .cta a{color:#fff;font-weight:600}
+footer{background:var(--deep);color:rgba(255,255,255,.7);font-size:12px;padding:14px 0}
+.foot{display:flex;justify-content:space-between;gap:20px}
+
+@media screen and (max-width:940px){.viz{display:none}h1,.lede{max-width:640px}}
+@media screen and (max-width:760px){
+ .wrap{padding:0 16px}
+ h1{font-size:38px;margin-top:40px}
+ .lede{font-size:16px}
+ .top .date{display:none}
+ .lockup svg{height:36px}
+ .tabs{padding:0 16px;gap:18px;overflow-x:auto}
+ .tabs button{white-space:nowrap;font-size:14px}
+ .pane{padding:20px 16px 18px}
+ .a{font-size:17px}
+ .four,.three,.deal .grid,.band,.case{grid-template-columns:1fr;gap:0}
+ .viz{display:none}
+ .band>div{border-left:0;border-top:1px solid var(--line);padding:16px}
+ .band>div:first-child{border-top:0}
+ .case .then{margin-top:26px}
+ .marks{grid-template-columns:1fr 1fr}
+ .res b{font-size:24px}
+ .bar-top{padding:12px 16px}
+ .calc{padding:20px 16px}
+ .sec div{grid-template-columns:1fr;gap:3px;padding:14px 16px}
+ .bar{grid-template-columns:130px 1fr 40px;font-size:13px}
+ h2{font-size:26px}
+ section{padding-top:44px}
+ .hide-m{display:none}
+ .foot{flex-direction:column;gap:4px}
+ table{font-size:13px}
+}
+
+@media print{
+ @page{size:A4;margin:0}
+ html,body{background:var(--paper);font-size:11.6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wrap{max-width:none;padding:0 13mm}
+ .hero{padding-bottom:30mm}
+ .viz{right:13mm;top:19mm;width:66mm}
+ #p2 .scan,#p3 .scan{display:none}
+ .viz text{font-size:12.5px}
+ .viz .flow{animation:none}
+ .rv{opacity:1!important;transform:none!important}
+ .js .pane .ans{opacity:1!important;transform:none!important}
+ .bar-top{padding:2.5mm 6mm;font-size:10.6px}
+ .bar-top .live{font-size:9.6px}
+ .scan{font-size:10px;padding-bottom:7px;gap:4px 14px}
+ .scan span{color:var(--blue)}
+ .scan span:before{content:"● "}
+ .go,.draft{display:none!important}
+ .band{margin-top:5mm}
+ .band>div{padding:3.5mm 5mm}
+ .band p{font-size:10.8px}
+ .case{gap:8mm;margin-top:11px}
+ .calc{padding:5mm 6mm}
+ .calc label{font-size:11px;margin-top:6px}
+ .calc input{display:none}
+ .res{margin-top:10px;padding-top:9px}
+ .res b{font-size:22px}
+ .res span{font-size:10px}
+ .calc .fine{font-size:9.6px;margin-top:8px}
+ .then{padding-top:9px}
+ .then h3{margin-top:9px}
+ .then p{font-size:10.8px}
+ .marks{gap:2.5mm;margin-top:11px}
+ .marks div{padding:3mm 3.5mm;font-size:9.8px}
+ .marks b{font-size:13px}
+ h1{font-size:44px;margin-top:11mm;max-width:112mm}
+ .lede{font-size:13.4px;margin-top:10px;max-width:112mm}
+ .console{margin-top:-24mm;box-shadow:none;border:1px solid var(--line);overflow:visible}
+ .tabs{display:none}
+ .pane{display:block!important;padding:5mm 6mm 4mm;break-inside:avoid}
+ #p2 td{padding:5px 8px 5px 0}
+ .pane+.pane{border-top:1px solid var(--line)}
+ .pane.brk{break-before:page;border-top:0}
+ .a{font-size:14.6px}
+ .q{font-size:12px;padding-bottom:7px}
+ table{font-size:11.2px;margin-top:10px}
+ th{font-size:10.2px}
+ td{padding:6.5px 8px 6.5px 0}
+ .next{font-size:11.8px;margin-top:10px;padding-top:9px}
+ .srcs{font-size:10px;margin-top:8px}
+ .illus{font-size:10.6px;margin-top:5mm;padding:7px 12px}
+ .bars{margin-top:12px;gap:6px}
+ .bar{font-size:11.2px;grid-template-columns:190px 1fr 40px}
+ .bar i{height:12px}
+ section{padding-top:8mm;break-inside:avoid}
+ section.brk{break-before:page;padding-top:10mm}
+ h2{font-size:22px}
+ .intro{font-size:11.8px;margin-top:6px}
+ .four,.three{gap:6mm;margin-top:10px}
+ .four>div,.three>div{padding-top:8px}
+ h3{font-size:11.6px;margin-bottom:3px}
+ .four p,.three p{font-size:10.8px}
+ .four .n{font-size:10.6px;margin-bottom:3px}
+ .sec{margin-top:11px}
+ .sec div{grid-template-columns:52mm 1fr;padding:6.5px 6mm;font-size:11.2px;gap:6mm}
+ .deal{margin-top:8mm;padding:7mm 0 6mm;break-inside:avoid}
+ .deal .big{font-size:28px}
+ .deal .big span{font-size:11px}
+ .deal h3{margin-bottom:7px}
+ .deal ul{font-size:10.8px;margin-top:7px}
+ .deal li{padding:4px 0}
+ .deal .sum{font-size:11.2px}
+ .deal .grid{margin-top:11px;gap:7mm}
+ .deal .grid>div{padding-top:9px}
+ .deal .cta{margin-top:10px;font-size:11.6px}
+ footer{font-size:9.6px;padding:3mm 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="lockup">
+        <span class="milo"><img src="data:image/jpeg;base64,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" alt="">milo</span>
+        <span class="x">×</span>
+        <svg role="img" aria-label="Dechra" fill="#fff" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 99.55 64.77">
+  
+  
+  <path d="M75.31,17.84c.04,4.86-1.88,9.54-5.31,12.99-2.85,2.87-6.61,4.66-10.64,5.07-1.27.13-2.6.13-3.9.13h-7.43v.02c-.39,0-.78,0-1.17,0h-22.58c0-5.46,4.43-9.89,9.9-9.89h21.27c.95,0,1.92.03,2.86-.09,3.86-.52,6.61-4.26,6.55-8.03-.02-2.18-.88-4.69-2.43-6.22-1.29-1.25-2.91-1.91-4.7-1.96-.76-.02-1.52-.01-2.28,0h-5.53c-1.18,0-2.34.02-3.52-.05-2.99-.18-5.72-2.13-6.57-5.04-.46-1.57-.31-3.12-.33-4.73h10.27s5.52,0,5.52,0c1.36,0,2.77-.04,4.11.07,4.08.34,7.94,2,10.84,4.93,3.5,3.53,5.08,7.92,5.07,12.83Z"/>
+  <path d="M62.05,40.61c.34,0,.62.28.62.62v6.73c.22-.26.47-.51.73-.72l.25-.19c.95-.68,2.11-1.02,3.44-1.05h.55c1.86.04,3.36.66,4.42,1.91l.21.27.09.13c1.04,1.43,1.52,3.41,1.52,5.86v9.37c0,.34-.28.62-.62.62h-3.43c-.34,0-.62-.28-.62-.62v-9.9c0-1.08-.31-1.86-.89-2.42h0c-.57-.59-1.3-.9-2.27-.9-1.04,0-1.84.34-2.44,1-.61.66-.94,1.55-.94,2.72v9.49c0,.34-.28.62-.62.62h-3.5c-.27,0-.55-.2-.55-.53v-22.39c0-.34.28-.62.62-.62h3.43,0Z"/>
+  <path fill-rule="evenodd" d="M87.27,46.32h-.53c-.07,0-.13,0-.19.02-.08.02-.16.07-.23.13l-.03.02c-.11.11-.18.27-.18.44v2.99c0,.34.28.62.62.62h5.68c1.01,0,1.58.17,1.96.55.05.05.1.1.14.16l.05.06.02.02.02.02.04.06c.08.13.15.28.21.44.09.27.16.59.17.97h-3.25c-1.5,0-2.82.2-3.95.62-1.13.42-2.04,1.07-2.68,1.95-.64.89-.93,1.99-.93,3.27,0,1.21.27,2.29.82,3.2.55.9,1.34,1.58,2.33,2.05.99.45,2.13.66,3.4.66s2.31-.22,3.21-.68c.66-.34,1.21-.79,1.66-1.34v1.06c0,.29.24.53.53.53h2.78c.34,0,.62-.28.62-.62v-10.3c0-.93-.09-1.77-.29-2.52-.09-.34-.2-.65-.33-.95-.08-.19-.18-.36-.28-.53-.6-1.06-1.52-1.82-2.73-2.29-1.19-.47-2.54-.66-4.26-.66h-1.84c-.34.01-.63,0-.97,0h-.73s-.02,0-.02,0c-.27.01-.47,0-.69,0h-.14ZM91.68,56.28c-1.01,0-1.69.25-2.14.66-.15.14-.28.28-.38.45-.2.33-.31.72-.31,1.19,0,.7.23,1.23.68,1.63l.09.07c.45.34,1.11.54,2.06.54.32,0,.63-.03.93-.09l.12-.02.1-.02.1-.02c.13-.04.25-.08.38-.13.47-.21.86-.54,1.18-1.01.19-.28.35-.63.45-1.09.05-.21.08-.45.1-.71v-1.43h-3.35Z"/>
+  <path d="M84.7,46.31c.34,0,.62.28.62.62v2.99c0,.34-.28.62-.62.62h-1.33c-.73,0-1.28.1-1.72.28-.44.18-.82.45-1.2.83-.7.7-1.15,1.73-1.15,3.16v8.74s0,.11-.02.17c-.01.05-.03.12-.06.17-.02.03-.04.06-.06.09l-.04.04c-.08.07-.17.12-.28.13h-3.8c-.19,0-.36-.16-.36-.35v-16.96c0-.09.04-.18.1-.24.07-.07.16-.12.26-.12h3.9c.19,0,.35.16.35.35v.92c.26-.26.53-.47.83-.65.14-.09.28-.16.43-.24.14-.07.28-.13.44-.18.25-.09.51-.16.78-.21.58-.12,1.22-.16,1.94-.16h.99Z"/>
+  <path d="M39.97,55.12v.55c0,1.11.17,2.2.52,3.28h0c.38,1.08.92,2.06,1.63,2.95h0c.48.57,1.04,1.07,1.68,1.49.35.23.72.44,1.11.62h.02s.01,0,.01,0c.57.26,1.18.44,1.83.57.66.12,1.36.19,2.1.19h.02c.8,0,1.57-.09,2.3-.25.62-.14,1.22-.34,1.79-.6,1.23-.59,2.22-1.41,2.98-2.45.3-.42.54-.87.73-1.35.28-.71.45-1.49.5-2.32.02-.36-.27-.66-.62-.66h-3.34c-.31,0-.55.22-.61.51v.04c-.04.29-.11.57-.21.82-.09.21-.2.42-.33.61-.31.42-.73.76-1.28,1.04l-.19.09c-.47.19-1.04.29-1.73.29-1.01,0-1.8-.23-2.41-.64-.32-.23-.6-.5-.84-.82-.21-.28-.4-.61-.54-.98-.3-.79-.45-1.65-.45-2.7s.17-1.96.48-2.73c.31-.78.78-1.37,1.39-1.8l.11-.07c.29-.19.62-.33.99-.42.37-.09.78-.14,1.23-.14.26,0,.5.02.73.05.78.1,1.37.37,1.82.78.61.54.96,1.18,1.08,1.95.05.3.3.53.62.53h3.31c.36,0,.64-.3.62-.66-.1-1.3-.49-2.46-1.16-3.47l-.06-.09c-.36-.52-.77-.98-1.24-1.38-.47-.4-.99-.74-1.57-1.02l-.11-.05c-.63-.31-1.31-.52-2.02-.66-.64-.13-1.31-.19-2-.19-.76,0-1.48.07-2.15.21-.58.12-1.13.3-1.64.53l-.1.05c-.45.21-.87.45-1.26.71-.57.39-1.07.85-1.51,1.37-.74.87-1.3,1.86-1.67,2.95-.21.6-.36,1.22-.45,1.85-.07.48-.1.97-.1,1.46h0Z"/>
+  <path d="M30.6,45.99c.82,0,1.58.08,2.3.24.91.2,1.74.54,2.47,1.02,1.04.68,1.87,1.53,2.49,2.56.14.23.26.46.38.71l.06.12c.59,1.27.89,2.65.89,4.12v1.36c0,.34-.28.62-.62.62h-12.14c.08.52.21,1.01.39,1.46l.12.28c.31.64.75,1.15,1.32,1.54.33.22.72.39,1.18.5.4.09.85.15,1.36.15,1.08,0,1.91-.23,2.54-.65.64-.45.99-.92,1.12-1.42h0s0-.03,0-.03c.09-.25.32-.42.59-.42h3.18c.39,0,.69.35.61.75-.25,1.16-.74,2.19-1.47,3.07-.35.44-.76.83-1.2,1.17-.48.37-1.01.68-1.6.93-1.13.49-2.39.72-3.79.72-1.5,0-2.83-.26-3.98-.79-1.13-.52-2.06-1.21-2.8-2.07h0c-.72-.88-1.26-1.85-1.63-2.92-.16-.49-.28-.99-.37-1.5-.07-.4-.12-.81-.14-1.22-.01-.2-.02-.4-.02-.6v-.59c0-1.14.17-2.25.52-3.31.23-.68.53-1.31.89-1.89.22-.36.47-.7.75-1.03.73-.89,1.65-1.58,2.74-2.08,1.13-.53,2.42-.79,3.86-.79h0ZM30.6,50.1c-.89,0-1.67.2-2.27.57l-.12.07c-.63.43-1.1,1.02-1.41,1.79-.09.22-.16.45-.23.68h7.92c-.07-.32-.17-.61-.29-.89-.31-.73-.76-1.28-1.34-1.65h0c-.57-.38-1.31-.59-2.26-.59h0Z"/>
+  <path d="M8.46,40.61c2.09,0,3.93.32,5.51.96.39.16.77.33,1.13.52.37.19.72.4,1.05.61.66.44,1.26.93,1.79,1.48,1.02,1.06,1.8,2.26,2.32,3.6l.05.13c.52,1.37.78,2.8.78,4.26v.68c0,.99-.13,1.98-.39,2.97-.11.4-.23.8-.38,1.2-.52,1.38-1.31,2.64-2.37,3.75-1.06,1.11-2.39,2-3.97,2.68-1.58.67-3.43,1-5.51,1H.62c-.34,0-.62-.28-.62-.63v-22.59c0-.14.05-.28.13-.38.11-.14.29-.24.49-.24h7.84ZM4.76,59.96h4c1.2,0,2.25-.19,3.16-.54.21-.09.41-.18.6-.28.18-.09.36-.2.53-.3.45-.28.86-.61,1.22-.99l.24-.26c.53-.6.93-1.3,1.22-2.08h0c.35-.93.52-1.93.52-3,0-1.16-.18-2.18-.52-3.08-.33-.9-.81-1.67-1.45-2.31-.64-.64-1.42-1.13-2.33-1.48-.92-.36-1.98-.55-3.18-.55h-4v14.87h0Z"/>
+</svg>
+      </div>
+      <span class="date">Proposal · December 2026</span>
+    </div>
+<div class="viz" aria-hidden="true"><svg viewBox="0 0 360 300"><rect class="card" x="0" y="4" width="158" height="40" rx="2"/><text x="14" y="29">Shared inboxes</text><path class="flow" d="M158 24 C 215 24, 200 128, 252 128"/><rect class="card" x="0" y="66" width="158" height="40" rx="2"/><text x="14" y="91">Technical FAQ</text><path class="flow" d="M158 86 C 215 86, 200 128, 252 128"/><rect class="card" x="0" y="128" width="158" height="40" rx="2"/><text x="14" y="153">Knowledge database</text><path class="flow" d="M158 148 C 215 148, 200 128, 252 128"/><rect class="card" x="0" y="190" width="158" height="40" rx="2"/><text x="14" y="215">Spreadsheets, folders</text><path class="flow" d="M158 210 C 215 210, 200 128, 252 128"/><path class="flow" d="M280 156 L280 222"/><circle cx="280" cy="128" r="30" fill="#fff"/><image href="data:image/jpeg;base64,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" x="262" y="110" width="36" height="36" clip-path="inset(0 round 8px)"/><rect class="out" x="186" y="224" width="174" height="44" rx="2"/><text x="200" y="251">One answer, with its source</text></svg></div>
+    <h1>Has a vet asked us this before?</h1>
+    <p class="lede">Usually, yes. The answer is in an inbox, the FAQ, the knowledge database or a spreadsheet on a drive. Milo reads all of them, read-only, and gives colleagues in every market the same answer with its source. It starts with technical questions, on a proof of concept your digital and IT team can inspect first.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="console">
+    <div class="bar-top"><img src="data:image/jpeg;base64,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" alt=""><span>Milo, connected to Dechra’s technical sources</span><span class="live">Read-only</span></div>
+    <div class="tabs" role="tablist" aria-label="Example questions">
+      <button role="tab" aria-selected="true" data-p="p1">Find the answer</button>
+      <button role="tab" aria-selected="false" data-p="p2">The inboxes this morning</button>
+      <button role="tab" aria-selected="false" data-p="p3">What vets are asking</button>
+    </div>
+
+    <div class="pane on" id="p1">
+      <p class="q"><b>A practice in Denmark asks how long Product A can be kept once opened. Have we answered this before?</b></p>
+      <p class="scan"><span>Shared inboxes</span><span>Technical FAQ</span><span>Knowledge database</span><span>Spreadsheets and folders</span></p>
+      <div class="ans">
+      <p class="a"><b>Yes, four times in three markets.</b> The approved answer is in the technical FAQ, last reviewed in March. One older email reply says something different, so I have marked it as out of date.</p>
+      <table>
+        <thead><tr><th>Where</th><th>Market</th><th class="hide-m">Date</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Technical FAQ, entry 212</td><td class="soft">All markets</td><td class="soft hide-m">March 2026</td><td class="ok">Approved answer</td></tr>
+          <tr><td>Knowledge database article</td><td class="soft">UK</td><td class="soft hide-m">November 2025</td><td class="soft">Matches the FAQ</td></tr>
+          <tr><td>Reply from the technical inbox</td><td class="soft">Germany</td><td class="soft hide-m">June 2026</td><td class="soft">Matches the FAQ</td></tr>
+          <tr><td>Reply from a personal inbox</td><td class="soft">Netherlands</td><td class="soft hide-m">September 2024</td><td class="warn">Differs, older than the FAQ</td></tr>
+        </tbody>
+      </table>
+      <p class="next"><b>Next:</b> I can draft the reply in Danish from the approved FAQ wording, for you to check and send.</p>
+      <button class="go" id="mk">Draft the reply</button>
+      <div class="draft" id="draft">
+        <p class="meta">Draft reply to the practice · Danish and English versions ready · built from Technical FAQ entry 212</p>
+        <p>Thank you for your question about Product A. Once opened, the product should be used within the period given in section 6.3 of the product information, and stored as described in section 6.4. I have attached the current version for your practice. If anything about your case is different, reply to this email and one of our technical vets will call you.</p>
+        <button class="go" id="ok">Approve and send</button><button class="go ghost" id="ed">Edit first</button>
+        <p class="state">Approved by you. Nothing leaves Dechra until a person has done this.</p>
+      </div>
+      </div>
+    </div>
+
+    <div class="pane" id="p2">
+      <p class="q"><b>What is waiting in the technical inboxes this morning?</b></p>
+      <p class="scan"><span>Shared inboxes</span><span>Technical FAQ</span><span>Knowledge database</span><span>Spreadsheets and folders</span></p>
+      <div class="ans">
+      <p class="a"><b>23 questions are unanswered across six inboxes.</b> Three are more than two working days old. 14 of the 23 already have an approved answer somewhere at Dechra.</p>
+      <table>
+        <thead><tr><th>Inbox</th><th class="num">Unanswered</th><th class="num">Oldest</th><th class="num">Already answered elsewhere</th></tr></thead>
+        <tbody>
+          <tr><td>UK and Ireland</td><td class="num">6</td><td class="num">1 day</td><td class="num">4</td></tr>
+          <tr><td>Germany and Austria</td><td class="num">5</td><td class="num warn">3 days</td><td class="num">3</td></tr>
+          <tr><td>France</td><td class="num">4</td><td class="num">1 day</td><td class="num">2</td></tr>
+          <tr><td>Nordics</td><td class="num">3</td><td class="num">2 days</td><td class="num">3</td></tr>
+          <tr><td>Benelux</td><td class="num">3</td><td class="num">4 hours</td><td class="num">1</td></tr>
+          <tr><td>Spain and Portugal</td><td class="num">2</td><td class="num warn">3 days</td><td class="num">1</td></tr>
+          <tr class="tot"><td>Total</td><td class="num">23</td><td class="num"></td><td class="num">14</td></tr>
+        </tbody>
+      </table>
+      <p class="next"><b>Next:</b> Shall I post this to a Teams channel at 08:00 each morning, with the matching answer attached to each question?</p>
+      </div>
+    </div>
+
+    <div class="pane brk" id="p3">
+      <p class="q"><b>What have vets asked us most this quarter?</b></p>
+      <p class="scan"><span>Shared inboxes</span><span>Technical FAQ</span><span>Knowledge database</span><span>Spreadsheets and folders</span></p>
+      <div class="ans">
+      <p class="a"><b>1,140 technical questions across eight markets.</b> Dosing and administration is the largest group. 61 of the storage questions have no approved FAQ entry, so each market is answering in its own words.</p>
+      <div class="bars">
+        <div class="bar"><span>Dosing and administration</span><span><i style="width:100%"></i></span><span>312</span></div>
+        <div class="bar flag"><span>Storage and handling</span><span><i style="width:60%"></i></span><span>188</span></div>
+        <div class="bar"><span>Use with other treatments</span><span><i style="width:53%"></i></span><span>164</span></div>
+        <div class="bar"><span>Supply and availability</span><span><i style="width:39%"></i></span><span>121</span></div>
+        <div class="bar"><span>Diets and feeding</span><span><i style="width:31%"></i></span><span>97</span></div>
+        <div class="bar rest"><span>Everything else</span><span><i style="width:83%"></i></span><span>258</span></div>
+      </div>
+      <p class="srcs">From the technical inboxes, the FAQ and the knowledge database, grouped by Milo.</p>
+      <p class="next"><b>Next:</b> Shall I draft one FAQ entry from the 61 replies, for the technical team to review and approve?</p>
+      </div>
+    </div>
+  </div>
+  <p class="illus"><b>These are examples.</b> Product names, markets and figures on this page are illustrative. In the proof of concept the same questions run on Dechra’s own sources. Milo finds, drafts and flags. A person at Dechra approves and sends every reply.</p>
+
+  <div class="band rv">
+    <div><h3>What this is</h3><p>One place for colleagues in every market to ask a technical question and get the approved answer, with where it came from.</p></div>
+    <div><h3>What we are asking for</h3><p>A proof of concept to the end of January on technical questions only, on sources your digital and IT team has approved.</p></div>
+    <div><h3>What it costs</h3><p>£2,000 one-off for the proof of concept. No infrastructure, no project team, unlimited users.</p></div>
+  </div>
+
+  <section class="rv">
+    <h2>Are technical questions enough on their own?</h2>
+    <p class="intro">Put Dechra’s own numbers in. The time below is what colleagues spend looking for answers that already exist.</p>
+    <div class="case">
+      <div class="calc">
+        <label>Colleagues answering technical questions <output id="o1">40</output><input type="range" id="c1" min="10" max="80" value="40" aria-label="Colleagues answering technical questions"></label>
+        <label>Questions each handles in a week <output id="o2">15</output><input type="range" id="c2" min="5" max="40" value="15" aria-label="Questions each handles in a week"></label>
+        <label>Minutes spent finding each answer <output id="o3">10</output><input type="range" id="c3" min="2" max="30" value="10" aria-label="Minutes spent finding each answer"></label>
+        <div class="res">
+          <div><b id="r1">433</b><span>hours a month spent searching</span></div>
+          <div><b id="r2">2.7</b><span>full-time people, on searching alone</span></div>
+          <div><b id="r3">£5.77</b><span>Milo’s monthly cost per hour of that searching</span></div>
+        </div>
+        <p class="fine">Starting values are our assumptions, not Dechra figures. A full-time month is taken as 160 hours and Milo at about £2,500 a month.</p>
+      </div>
+      <div class="then">
+        <h3>The same answer in every market</h3><p>Time is half of it. Today two markets can give two different answers to the same question. Milo shows which one is approved and which is out of date.</p>
+        <h3>Knowledge that survives holidays</h3><p>Answers stop living in one person’s inbox. A new colleague can answer on day one.</p>
+        <h3>Room to grow, no obligation to</h3><p>If marketing wants to see what vets ask about each product, or sales and finance want their own questions answered, they join the same platform under the same permissions. No new project and no extra user fees.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="brk rv">
+    <h2>Start small, on your terms</h2>
+    <p class="intro">Technical questions first, with the 30 to 50 colleagues who answer them. Nothing is connected until your digital and IT team has agreed it.</p>
+    <div class="four">
+      <div><p class="n">Before it starts</p><h3>Agree the scope</h3><p>Which sources, which markets, who uses it. Your digital and IT team reviews our security documents and asks us anything.</p></div>
+      <div><p class="n">Step one</p><h3>A closed folder</h3><p>If you prefer, begin with exports in one closed OneDrive folder. No live connection to anything until you are comfortable.</p></div>
+      <div><p class="n">Step two</p><h3>Connect and build</h3><p>Read-only connections to the sources you approve. Workshops with the technical team, building on their own questions.</p></div>
+      <div><p class="n">End of January</p><h3>Decide</h3><p>Review what it found, how the team used it and what IT thinks. Carry on, widen it or stop.</p></div>
+    </div>
+    <table>
+      <thead><tr><th>Source</th><th>How Milo reads it</th><th class="hide-m">What it gives</th></tr></thead>
+      <tbody>
+        <tr><td>Shared and info inboxes</td><td class="soft">Microsoft 365, read-only, only the mailboxes you name</td><td class="soft hide-m">Questions asked and replies sent</td></tr>
+        <tr><td>Technical FAQ</td><td class="soft">The file or folder it lives in</td><td class="soft hide-m">Approved questions and answers</td></tr>
+        <tr><td>Knowledge database</td><td class="soft">Connector or export. We confirm the route once we know the software</td><td class="soft hide-m">Articles and product knowledge</td></tr>
+        <tr><td>Spreadsheets, tables and folders</td><td class="soft">OneDrive and SharePoint, read-only</td><td class="soft hide-m">Overviews kept by each market</td></tr>
+        <tr><td>Microsoft Teams</td><td class="soft">Milo posts to a channel you choose</td><td class="soft hide-m">Morning summary and nudges</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="rv">
+    <h2>Who already trusts Milo with their data</h2>
+    <div class="three">
+      <div><h3>Torbay Pharma</h3><p>A sterile injectables manufacturer working under a pharmaceutical quality system. Milo is read-only there too, and started with one area before widening.</p></div>
+      <div><h3>Kellogg’s</h3><p>Teams ask Milo across dozens of markets. It spotted the same stores running out of their best selling cereal on the same day each month and alerted the team.</p></div>
+      <div><h3>Lotteries and gaming operators</h3><p>A national lottery and licensed gaming businesses, where regulators set the bar for data handling and payment data is involved.</p></div>
+    </div>
+  </section>
+
+  <section class="brk rv">
+    <h2>Security, for your digital and IT team</h2>
+    <p class="intro">Dechra does not open the door to new AI tools by default. These are the questions a regulated business asks us, with the answers.</p>
+    <div class="marks">
+      <div><b>ISO 27001</b>Information security</div>
+      <div><b>SOC 2</b>Independently audited</div>
+      <div><b>GDPR</b>EU hosting, Frankfurt</div>
+      <div><b>Read-only</b>Cannot change a source</div>
+      <div><b>No training</b>Your data never trains AI</div>
+    </div>
+    <dl class="sec">
+      <div><dt>Where is our data held?</dt><dd><b>In the EU, in Frankfurt.</b> Your data sits in your own environment, separate from every other client.</dd></div>
+      <div><dt>Is it used to train AI?</dt><dd><b>Never.</b> Your data is not used to train any model, and it is never sold or shared.</dd></div>
+      <div><dt>What are you certified to?</dt><dd><b>ISO 27001 and SOC 2</b>, and we work to GDPR. Independent penetration testing and vulnerability scanning run alongside. Reports are available on request at trust.milo.ai.</dd></div>
+      <div><dt>Can Milo change our systems?</dt><dd><b>No. It is read-only.</b> Milo reads and reports. It cannot edit a mailbox, a file or a record, and it does not send anything to a customer.</dd></div>
+      <div><dt>What does it connect to?</dt><dd><b>Only the sources you approve</b>, one at a time. You can begin with a closed folder of exports and move to live connections later.</dd></div>
+      <div><dt>Who can see what?</dt><dd><b>Roles and permissions you set.</b> A market, a team or a single person sees only the sources and answers they are allowed to.</dd></div>
+      <div><dt>Can we trust the answers?</dt><dd><b>Every answer shows its source.</b> Milo holds your data in one structured layer, so two colleagues asking the same question get the same answer.</dd></div>
+      <div><dt>We already have an approved AI assistant. Why this?</dt><dd>A general assistant searches each person’s own files and can answer differently each time. Milo holds the approved sources in one place for every market, marks which answer is current, watches the inboxes and alerts the team.</dd></div>
+      <div><dt>Does it replace our people?</dt><dd><b>No.</b> Milo finds, drafts and flags. A person at Dechra approves and sends every reply, and clinical judgement stays with your technical team.</dd></div>
+      <div><dt>What about paperwork?</dt><dd>We sign your NDA, complete your security questionnaire and join a call with your digital and IT team before anything is connected.</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<div class="deal">
+  <div class="wrap">
+    <h2>Commercials</h2>
+    <div class="grid">
+      <div>
+        <h3>Proof of concept</h3>
+        <div class="big">£2,000 <span>one-off</span></div>
+        <ul>
+          <li>Runs to the end of January, close to two months for the price of one</li>
+          <li>We connect the sources you approve and run the workshops</li>
+          <li>Unlimited users</li>
+        </ul>
+      </div>
+      <div>
+        <h3>If you carry on</h3>
+        <div class="big">£2,500 <span>a month, approx.</span></div>
+        <ul>
+          <li>Based on 30 to 50 colleagues using it, set from real usage in the proof of concept</li>
+          <li>Priced on interactions, never on users or data</li>
+          <li>12 month agreement</li>
+        </ul>
+      </div>
+      <div>
+        <h3>If the scope stays small</h3>
+        <p class="sum">If technical questions turn out to be the only use, we size the monthly figure to that. You can see your usage throughout the proof of concept, so the number is agreed on evidence.</p>
+      </div>
+    </div>
+    <p class="cta">Happy to take your digital and IT team through any of this: <a href="mailto:tom@milo.ai?subject=Milo%20x%20Dechra">tom@milo.ai</a></p>
+  </div>
+</div>
+<footer><div class="wrap"><div class="foot"><span>Milo by Autonomous Minds · Prepared for Dechra</span><span>Examples and figures are illustrative</span></div></div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function play(p){
+ if(p.dataset.played)return;p.dataset.played=1;
+ const q=p.querySelector('.q b'),chips=[...p.querySelectorAll('.scan span')],full=q.textContent;
+ if(RM||document.hidden){chips.forEach(c=>c.classList.add('hit'));p.classList.add('done');return}
+ q.textContent='';q.classList.add('typing');const t0=performance.now();
+ const t=setInterval(()=>{const i=Math.floor((performance.now()-t0)/11);q.textContent=full.slice(0,i);if(i>=full.length){clearInterval(t);q.classList.remove('typing');
+  chips.forEach((c,k)=>setTimeout(()=>c.classList.add('hit'),220*(k+1)));
+  setTimeout(()=>p.classList.add('done'),220*chips.length+250)}},22);
+}
+const bs=[...document.querySelectorAll('.tabs button')];
+bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>{x.setAttribute('aria-selected',x===b);document.getElementById(x.dataset.p).classList.toggle('on',x===b)});play(document.getElementById(b.dataset.p))}));
+play(document.getElementById('p1'));
+addEventListener('beforeprint',()=>document.querySelectorAll('.pane').forEach(p=>{p.classList.add('done')}));
+const d=document.getElementById('draft');
+document.getElementById('mk').onclick=e=>{d.classList.add('on');e.target.style.display='none'};
+document.getElementById('ok').onclick=()=>d.classList.add('sent');
+document.getElementById('ed').onclick=()=>{const x=d.querySelectorAll('p')[1];x.contentEditable=true;x.focus()};
+const c=[1,2,3].map(n=>document.getElementById('c'+n));
+function calc(){const v=c.map(x=>+x.value);v.forEach((x,k)=>document.getElementById('o'+(k+1)).textContent=x);
+ const h=v[0]*v[1]*v[2]/60*52/12;
+ r1.textContent=Math.round(h).toLocaleString('en-GB');r2.textContent=(h/160).toFixed(1);r3.textContent='£'+(2500/h).toFixed(2)}
+c.forEach(x=>x.addEventListener('input',calc));calc();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+</script>
+</body>
+</html>
