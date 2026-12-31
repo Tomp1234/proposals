@@ -49,6 +49,7 @@ button:disabled{opacity:.4;cursor:default}
 .pick[aria-checked=true]{border-color:var(--ink);background:var(--sun)}
 .card{container-type:inline-size;width:100%;background:var(--ink);color:#fff;border-radius:28px;padding:30px 20px;text-align:center;display:grid;gap:18px;align-content:center;min-height:min(320px,46vh)}
 .card b{font-size:22px;line-height:1.2}
+.card .imp{color:var(--hot);font-size:26px}
 .word{font-size:clamp(24px,calc(112cqi/var(--n,8)),68px);color:var(--sun);overflow-wrap:normal}
 .peek{width:140px;height:112px;border-radius:70px 70px 0 0;background:var(--sun);overflow:hidden;padding:14px 14px 0;margin-bottom:-24px}
 .pale{background:#fff}
@@ -414,11 +415,11 @@ const VIEWS = {
     <h2 tabindex="-1">Pass to ${name(id)}</h2><p>Everyone else, look away.</p></div>
     <footer>${btn('show', `I'm ${name(id)}, show me`)}${g.peek ? btn('unpeek', 'Go back', 'link') : ''}</footer>`;
   },
-  // Same layout and colours for everyone, so a glimpse gives nothing away.
+  // Same layout for everyone; only the imposter's heading is red.
   card() {
     const g = S.game, id = g.peek ?? g.order[g.i], imp = id === g.imp;
     return `<div class="stage mid in"><div class="peek">${face(by(id).c)}</div>
-    <div class="card"><b tabindex="-1" id="role">${imp ? "You're the imposter" : 'You know the word'}</b>
+    <div class="card"><b tabindex="-1" id="role"${imp ? ' class="imp"' : ''}>${imp ? "You're the imposter" : 'You know the word'}</b>
     ${big(imp ? g.hint : g.word)}
     <p>${imp ? "That's only a hint. Blend in and work out the real word." : "That's the secret word. Don't make it too obvious."}</p></div></div>
     <footer>${btn('hide', 'Hide it')}</footer>`;
