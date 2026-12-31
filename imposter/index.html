@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Imposter party game</title>
-<meta name="claude:search" content="A pass-the-phone party game for three to ten players, like Imposter, Undercover or Spyfall. Everyone secretly sees the same word except the imposter, who only gets a hint. Players give clues, vote in secret, and a caught imposter gets one guess to steal the win. Bright yellow, with cartoon characters and a running scoreboard.">
+<meta name="claude:search" content="A pass-the-phone party game for three to ten players, like Imposter, Undercover or Spyfall. Everyone secretly sees the same word except the imposter, who only gets a hint. Players give clues, vote in secret, and a caught imposter gets one guess to steal the win. Bright yellow, with cartoon characters or player photos and a running scoreboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffd02e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,6 +53,15 @@ button:disabled{opacity:.4;cursor:default}
 .word{font-size:clamp(24px,calc(112cqi/var(--n,8)),68px);color:var(--sun);overflow-wrap:normal}
 .peek{width:140px;height:112px;border-radius:70px 70px 0 0;background:var(--sun);overflow:hidden;padding:14px 14px 0;margin-bottom:-24px}
 .pale{background:#fff}
+.ph{display:block;object-fit:cover;aspect-ratio:1;border-radius:50%;flex:none}
+.disc .ph{width:100%;border:6px solid #fff}
+.peek:has(.ph){height:140px;padding:0;border-radius:50%;margin:0}
+.peek .ph{width:100%;border:5px solid #fff}
+.list .ph,.pick .ph{width:46px}
+.line .ph{flex:0 1 92px;width:92px;margin:4px 4px 12px;border:4px solid #fff}
+.ph.imp,.disc .ph.imp,.line .ph.imp{border-color:var(--hot)}
+.list .ph.imp{border:4px solid var(--hot)}
+.av{padding:0;width:46px;flex:none;align-self:stretch;display:flex;align-items:center}
 .slab{background:var(--ink);color:#fff;border-radius:20px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
 .slab .word{font-size:28px}
 .bar{flex:1}
@@ -100,6 +109,7 @@ dialog .alt{background:var(--sun);margin-top:8px}
   <button class="alt" data-close>Cancel</button>
 </dialog>
 
+<script src="crew.js"></script>
 <script>
 {
 // "Secret word|Hint" - the imposter only ever sees the hint.
@@ -316,6 +326,7 @@ const SHAPES = [
   'M22 120V46a38 38 0 0 1 76 0V120Z',
   'M12 120V12L42 32H78L108 12V120Z'];
 
+const CREW = window.CREW || [];
 const $ = s => document.querySelector(s);
 const app = $('#app'), rules = $('#rules'), ask = $('#ask');
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -329,7 +340,7 @@ const rnd = n => {
 };
 
 const fresh = () => ({
-  players: [1, 2, 3, 4].map(id => ({ id, name: '', score: 0, c: id - 1 })),
+  players: [1, 2, 3, 4].map(id => ({ id, name: CREW[id - 1]?.name ?? '', score: 0, c: id - 1, pic: CREW[id - 1] ? id - 1 : null })),
   nextId: 5, used: [], round: 0, screen: 'home', game: null });
 let S = fresh(), choice = null, error = '', lock = 0, clip = 0, onYes = null;
 
@@ -338,8 +349,12 @@ const by = id => S.players.find(p => p.id === id);
 const label = p => p.name.trim() || 'Player ' + (S.players.indexOf(p) + 1);
 const name = id => esc(label(by(id)));
 
-// A character. look: -1 left, 0 ahead, 1 right.
-function face(c, look = 0, mask = false) {
+const shot = p => CREW[p.pic]?.photo;
+
+// A player's photo, or a character if they have none. look: -1 left, 0 ahead, 1 right.
+function face(p, look = 0, mask = false) {
+  if (shot(p)) return `<img class="ph${mask ? ' imp' : ''}" src="${esc(shot(p))}" alt="">`;
+  const c = p.c;
   const d = SHAPES[c % 6], k = 'k' + ++clip, x = look * 5;
   return `<svg viewBox="0 0 120 120" aria-hidden="true"><clipPath id="${k}"><path d="${d}"/></clipPath>
   <path d="${d}" fill="${COLS[c]}"/><path clip-path="url(#${k})" d="M84 0C96 50 92 90 70 120H120V0Z" fill="#17130f" opacity=".13"/>
@@ -400,8 +415,8 @@ const VIEWS = {
     const played = S.round > 0, n = S.players.length;
     return `<div class="stage in"><h1 tabindex="-1">Imposter</h1>
     <p>One phone, one secret word, and one of you is faking it.</p>
-    <div class="line">${S.players.map((p, i) => face(p.c, i < n - 2 ? 1 : i === n - 2 ? 0 : -1, i === n - 2)).join('')}</div>
-    <ul class="list">${S.players.map((p, i) => `<li>${face(p.c)}
+    <div class="line">${S.players.map((p, i) => face(p, i < n - 2 ? 1 : i === n - 2 ? 0 : -1, i === n - 2 && !shot(p))).join('')}</div>
+    <ul class="list">${S.players.map((p, i) => `<li>${CREW.length ? `<button class="av" data-act="pic" data-id="${p.id}" aria-label="Change picture for ${esc(label(p))}">${face(p)}</button>` : face(p)}
       <input id="name-${p.id}" data-id="${p.id}" value="${esc(p.name)}" placeholder="Player ${i + 1}" aria-label="Name of player ${i + 1}" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next">
       ${played ? `<span class="pts" aria-label="${pl(p.score, 'point')}">${p.score}</span>` : ''}
       ${n > MIN ? `<button class="x" data-act="remove" data-id="${p.id}" aria-label="Remove player ${i + 1}">&times;</button>` : ''}</li>`).join('')}</ul>
@@ -411,14 +426,14 @@ const VIEWS = {
   },
   pass() {
     const g = S.game, id = g.peek ?? g.order[g.i];
-    return `${top('Round ' + S.round)}<div class="stage mid in"><div class="disc">${face(by(id).c)}</div>
+    return `${top('Round ' + S.round)}<div class="stage mid in"><div class="disc">${face(by(id))}</div>
     <h2 tabindex="-1">Pass to ${name(id)}</h2><p>Everyone else, look away.</p></div>
     <footer>${btn('show', `I'm ${name(id)}, show me`)}${g.peek ? btn('unpeek', 'Go back', 'link') : ''}</footer>`;
   },
   // Same layout for everyone; only the imposter's heading is red.
   card() {
     const g = S.game, id = g.peek ?? g.order[g.i], imp = id === g.imp;
-    return `<div class="stage mid in"><div class="peek">${face(by(id).c)}</div>
+    return `<div class="stage mid in"><div class="peek">${face(by(id))}</div>
     <div class="card"><b tabindex="-1" id="role"${imp ? ' class="imp"' : ''}>${imp ? "You're the imposter" : 'You know the word'}</b>
     ${big(imp ? g.hint : g.word)}
     <p>${imp ? "That's only a hint. Blend in and work out the real word." : "That's the secret word. Don't make it too obvious."}</p></div></div>
@@ -426,19 +441,19 @@ const VIEWS = {
   },
   clues() {
     const g = S.game;
-    return `${top('Round ' + S.round)}<div class="stage mid in"><div class="disc pale">${face(by(g.start).c, 1)}</div>
+    return `${top('Round ' + S.round)}<div class="stage mid in"><div class="disc pale">${face(by(g.start), 1)}</div>
     <h2 tabindex="-1">${name(g.start)} goes first</h2>
     <p>Say one word each about the secret word, going round the circle twice. Then argue about who's faking it.</p></div>
     <footer>${btn('tovote', 'Vote now')}<div class="two">${btn('who', 'Forgot your word?', 'alt')}${btn('rules', 'How to play', 'alt')}</div></footer>`;
   },
   who() {
     return `${top('Round ' + S.round)}<div class="stage in"><h2 tabindex="-1">Who needs another look?</h2>
-    ${S.game.order.map(id => `<button class="pick" data-act="peek" data-id="${id}">${face(by(id).c)}<span class="nm">${name(id)}</span></button>`).join('')}</div>
+    ${S.game.order.map(id => `<button class="pick" data-act="peek" data-id="${id}">${face(by(id))}<span class="nm">${name(id)}</span></button>`).join('')}</div>
     <footer>${btn('unpeek', 'Go back')}</footer>`;
   },
   votepass() {
     const g = S.game, id = g.order[g.i];
-    return `${top(g.ballot === 2 ? 'Deciding vote' : 'Voting')}<div class="stage mid in"><div class="disc">${face(by(id).c)}</div>
+    return `${top(g.ballot === 2 ? 'Deciding vote' : 'Voting')}<div class="stage mid in"><div class="disc">${face(by(id))}</div>
     <h2 tabindex="-1">Pass to ${name(id)}</h2><p>Votes are secret. Everyone else, look away.</p></div>
     <footer>${btn('ballot', `I'm ${name(id)}, let me vote`)}</footer>`;
   },
@@ -446,7 +461,7 @@ const VIEWS = {
     const g = S.game, me = g.order[g.i];
     return `${top(name(me) + "'s vote")}<div class="stage in"><h2 tabindex="-1" id="vh">Who's the imposter?</h2>
     <div class="list" role="radiogroup" aria-labelledby="vh">${g.cand.filter(id => id !== me).map(id =>
-      `<button class="pick" role="radio" aria-checked="${choice === id}" data-act="choose" data-id="${id}">${face(by(id).c)}<span class="nm">${name(id)}</span></button>`).join('')}</div></div>
+      `<button class="pick" role="radio" aria-checked="${choice === id}" data-act="choose" data-id="${id}">${face(by(id))}<span class="nm">${name(id)}</span></button>`).join('')}</div></div>
     <footer>${btn('cast', 'Lock in vote', 'go', choice === null ? 'disabled' : '')}</footer>`;
   },
   tally() {
@@ -455,12 +470,12 @@ const VIEWS = {
     return `${top(g.ballot === 2 ? 'Deciding vote' : 'Voting')}<div class="stage in">
     <h2 tabindex="-1">${!tie ? name(tops[0]) + ' is voted out' : g.ballot === 1 ? "It's a tie" : 'Still a tie'}</h2>
     <p>${!tie ? 'But was it really them?' : g.ballot === 1 ? 'One more vote, only between the players who tied.' : 'Nobody is voted out, so the imposter gets away.'}</p>
-    <ul class="list">${list.map(id => `<li>${face(by(id).c)}<div class="bar"><b>${name(id)}</b><i style="width:${n[id] / max * 100}%"></i></div><span class="pts" aria-label="${pl(n[id], 'vote')}">${n[id]}</span></li>`).join('')}</ul></div>
+    <ul class="list">${list.map(id => `<li>${face(by(id))}<div class="bar"><b>${name(id)}</b><i style="width:${n[id] / max * 100}%"></i></div><span class="pts" aria-label="${pl(n[id], 'vote')}">${n[id]}</span></li>`).join('')}</ul></div>
     <footer>${tie && g.ballot === 1 ? btn('revote', 'Vote again') : btn('reveal', 'Reveal the imposter')}</footer>`;
   },
   guess() {
     const g = S.game;
-    return `${top('Round ' + S.round)}<div class="stage mid in"><div class="disc pale">${face(by(g.imp).c, -1, true)}</div>
+    return `${top('Round ' + S.round)}<div class="stage mid in"><div class="disc pale">${face(by(g.imp), -1, true)}</div>
     <h2 tabindex="-1">Caught! It was ${name(g.imp)}</h2>
     <p>${name(g.imp)}, you get one guess. Say the secret word out loud, then show the answer.</p></div>
     <footer>${btn('answer', 'Show the answer')}</footer>`;
@@ -477,10 +492,10 @@ const VIEWS = {
     const head = !g.caught ? `${who} got away with it` : g.guessed ? `${who} stole the win` : `${who} was caught`;
     const sub = !g.caught ? (tops.length === 1 ? `${name(tops[0])} was innocent. ${who} was the imposter.` : `The vote was tied. ${who} was the imposter.`)
       : g.guessed ? 'Voted out, but guessed the word.' : 'Voted out, and guessed the word wrong.';
-    return `<div class="stage in"><div class="line">${g.order.map(id => face(by(id).c, 0, id === g.imp)).join('')}</div>
+    return `<div class="stage in"><div class="line">${g.order.map(id => face(by(id), 0, id === g.imp)).join('')}</div>
     <h2 tabindex="-1">${head}</h2><p>${sub}</p>
     <div class="slab"><span>The word</span><span class="word">${esc(g.word)}</span></div>
-    <ul class="list">${list.map(id => `<li>${face(by(id).c, 0, id === g.imp)}<span class="nm">${name(id)}</span>${g.gains[id] ? `<span class="gain">+${g.gains[id]}</span>` : ''}<span class="pts" aria-label="${pl(by(id).score, 'point')} in total">${by(id).score}</span></li>`).join('')}</ul>
+    <ul class="list">${list.map(id => `<li>${face(by(id), 0, id === g.imp)}<span class="nm">${name(id)}</span>${g.gains[id] ? `<span class="gain">+${g.gains[id]}</span>` : ''}<span class="pts" aria-label="${pl(by(id).score, 'point')} in total">${by(id).score}</span></li>`).join('')}</ul>
     ${g.caught ? btn('undo', 'Tapped the wrong answer? Change it', 'link') : ''}</div>
     <footer>${btn('next', 'Next round')}${btn('home', 'Change players', 'alt')}</footer>`;
   }
@@ -515,7 +530,7 @@ const ACTS = {
   add() {
     if (S.players.length >= MAX) return;
     const c = COLS.findIndex((_, i) => !S.players.some(p => p.c === i));
-    S.players.push({ id: S.nextId++, name: '', score: 0, c });
+    S.players.push({ id: S.nextId++, name: '', score: 0, c, pic: null });
     error = '';
     render(false);
     $('#name-' + S.players.at(-1).id).focus();
@@ -525,6 +540,13 @@ const ACTS = {
     const drop = () => { S.players = S.players.filter(p => p.id !== id); error = ''; render(false); };
     const p = by(id);
     p.score ? confirmBox(`Remove ${label(p)}?`, `They'll lose their ${pl(p.score, 'point')}.`, 'Remove', drop) : drop();
+  },
+  // Tap a picture to swap it for the next free photo, or a character.
+  pic(id) {
+    const p = by(id), opts = [null, ...CREW.keys()].filter(k => k === null || !S.players.some(q => q !== p && q.pic === k));
+    p.pic = opts[(opts.indexOf(p.pic ?? null) + 1) % opts.length];
+    render(false);
+    app.querySelector(`.av[data-id="${id}"]`).focus();
   },
   reset() {
     confirmBox('Reset scores?', 'Everyone goes back to zero.', 'Reset scores', () => {
@@ -631,6 +653,19 @@ function start(d) {
   let old = null;
   try { old = JSON.parse(localStorage.getItem(KEY)); } catch {}
   S = good(d) ? d : good(old) ? old : fresh();
+  // Games saved before photos existed: match by name, then fill any unnamed players.
+  if (CREW.length && S.players.every(p => p.pic === undefined)) {
+    const free = new Set(CREW.keys());
+    for (const p of S.players) {
+      const k = CREW.findIndex(c => c.name.toLowerCase() === p.name.trim().toLowerCase());
+      p.pic = free.delete(k) ? k : null;
+    }
+    for (const p of S.players) if (p.pic === null && !p.name.trim() && free.size) {
+      p.pic = [...free][0];
+      p.name = CREW[p.pic].name;
+      free.delete(p.pic);
+    }
+  }
   if (S.screen === 'card') S.screen = 'pass';
   render(false);
 }
