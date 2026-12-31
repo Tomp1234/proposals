@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Imposter party game</title>
-<meta name="claude:search" content="A pass-the-phone party game for three to ten players, like Imposter, Undercover or Spyfall. Everyone secretly sees the same word except the imposter, who only gets a hint. Players give clues, vote in secret, and a caught imposter gets one guess to steal the win. Bright yellow, with cartoon characters or player photos and a running scoreboard.">
+<meta name="claude:search" content="A pass-the-phone party game for three to ten players, like Imposter, Undercover or Spyfall. Everyone secretly sees the same word except the imposter, who only gets a hint. A random player goes first, everyone gives clues and argues, then one tap shows who the imposter was. Bright yellow, with cartoon characters or player photos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffd02e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,11 +42,8 @@ button:disabled{opacity:.4;cursor:default}
 .list input{flex:1;width:100%;min-height:46px;border:0;background:none;font-size:18px;font-weight:700;border-radius:8px;padding:0 4px}
 .list input::placeholder{color:#6b635a;opacity:1}
 .nm{flex:1;font-weight:700;overflow-wrap:anywhere}
-.pts{font-weight:700;font-variant-numeric:tabular-nums;font-size:20px;padding-right:8px}
-.gain{background:var(--ink);color:#fff;border-radius:99px;padding:2px 10px;font-size:15px;font-weight:700}
 .x{width:44px;padding:0;font-size:24px;line-height:1;flex:none}
 .pick{border:4px solid #fff}
-.pick[aria-checked=true]{border-color:var(--ink);background:var(--sun)}
 .card{container-type:inline-size;width:100%;background:var(--ink);color:#fff;border-radius:28px;padding:30px 20px;text-align:center;display:grid;gap:18px;align-content:center;min-height:min(320px,46vh)}
 .card b{font-size:22px;line-height:1.2}
 .card .imp{color:var(--hot);font-size:26px}
@@ -62,10 +59,8 @@ button:disabled{opacity:.4;cursor:default}
 .ph.imp,.disc .ph.imp,.line .ph.imp{border-color:var(--hot)}
 .list .ph.imp{border:4px solid var(--hot)}
 .av{padding:0;width:46px;flex:none;align-self:stretch;display:flex;align-items:center}
-.slab{background:var(--ink);color:#fff;border-radius:20px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+.slab{width:100%;background:var(--ink);color:#fff;border-radius:20px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
 .slab .word{font-size:28px}
-.bar{flex:1}
-.bar i{display:block;height:10px;border-radius:9px;background:var(--hot);margin-top:3px}
 .err{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700}
 .err:empty{display:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -88,17 +83,10 @@ dialog .alt{background:var(--sun);margin-top:8px}
   <h2 id="rules-h">How to play</h2>
   <ol>
     <li>Pass the phone round. Everyone sees the secret word, except the imposter, who only gets a hint.</li>
-    <li>Take turns saying one word about it. Too obvious and the imposter works it out. Too vague and you look guilty.</li>
-    <li>Go round twice, argue, then pass the phone again to vote in secret. A tie means one more vote. Tie again and the imposter gets away.</li>
-    <li>If the imposter is caught, they get one guess at the word.</li>
+    <li>The app picks someone at random to go first. Take turns saying one word about it. Too obvious and the imposter works it out. Too vague and you look guilty.</li>
+    <li>Go round twice, argue, and agree out loud who you think it is.</li>
+    <li>Tap "Show imposter" to see who it was. They get one guess at the word before you show it.</li>
   </ol>
-  <p><b>Points</b></p>
-  <ul>
-    <li>Imposter gets away: 3 for them</li>
-    <li>Caught, but guesses the word: 2 for them</li>
-    <li>Caught and guesses wrong: 1 for everyone else</li>
-    <li>You voted for the imposter in the last vote: 1 extra for you</li>
-  </ul>
   <button class="go" data-close>Got it</button>
 </dialog>
 
@@ -327,10 +315,11 @@ const SHAPES = [
   'M12 120V12L42 32H78L108 12V120Z'];
 
 const CREW = window.CREW || [];
+// Load every photo up front so faces don't pop in late.
+const photos = CREW.map(c => Object.assign(new Image(), { src: c.photo }));
 const $ = s => document.querySelector(s);
 const app = $('#app'), rules = $('#rules'), ask = $('#ask');
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 
 // Fair random integer from 0 to n-1.
 const rnd = n => {
@@ -340,9 +329,9 @@ const rnd = n => {
 };
 
 const fresh = () => ({
-  players: [1, 2, 3, 4].map(id => ({ id, name: CREW[id - 1]?.name ?? '', score: 0, c: id - 1, pic: CREW[id - 1] ? id - 1 : null })),
+  players: [1, 2, 3, 4].map(id => ({ id, name: CREW[id - 1]?.name ?? '', c: id - 1, pic: CREW[id - 1] ? id - 1 : null })),
   nextId: 5, used: [], round: 0, screen: 'home', game: null });
-let S = fresh(), choice = null, error = '', lock = 0, clip = 0, onYes = null;
+let S = fresh(), error = '', lock = 0, clip = 0, onYes = null;
 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const by = id => S.players.find(p => p.id === id);
@@ -353,7 +342,7 @@ const shot = p => CREW[p.pic]?.photo;
 
 // A player's photo, or a character if they have none. look: -1 left, 0 ahead, 1 right.
 function face(p, look = 0, mask = false) {
-  if (shot(p)) return `<img class="ph${mask ? ' imp' : ''}" src="${esc(shot(p))}" alt="">`;
+  if (shot(p)) return `<img class="ph${mask ? ' imp' : ''}" src="${esc(shot(p))}" alt="" decoding="sync">`;
   const c = p.c;
   const d = SHAPES[c % 6], k = 'k' + ++clip, x = look * 5;
   return `<svg viewBox="0 0 120 120" aria-hidden="true"><clipPath id="${k}"><path d="${d}"/></clipPath>
@@ -364,7 +353,7 @@ function face(p, look = 0, mask = false) {
   <path d="${mask ? 'M48 94Q64 100 74 88' : 'M50 90Q60 99 70 90'}" fill="none" stroke="#17130f" stroke-width="4.5" stroke-linecap="round"/></svg>`;
 }
 const big = w => `<div class="word" style="--n:${Math.max(6, ...w.split(/[ -]/).map(t => t.length + 1))}">${esc(w)}</div>`;
-const top = t => `<div class="top"><span>${t}</span><button class="link" data-act="scrap">Scrap round</button></div>`;
+const top = (t, over) => `<div class="top"><span>${t}</span>${over ? '' : '<button class="link" data-act="scrap">Scrap round</button>'}</div>`;
 const btn = (act, text, cls = 'go', more = '') => `<button class="${cls}" data-act="${act}" ${more}>${text}</button>`;
 
 // ---------- Game rules ----------
@@ -376,39 +365,14 @@ function newRound() {
     pool = WORDS.filter(w => w[0] !== last);
   }
   const [word, hint] = pool[rnd(pool.length)], ids = S.players.map(p => p.id);
+  // Anyone can go first, imposter included, but not the same person twice running.
+  const first = ids.filter(id => id !== S.lastStart);
   S.used.push(word);
   S.round++;
-  S.game = { word, hint, imp: ids[rnd(ids.length)], start: ids[rnd(ids.length)], order: ids, i: 0,
-    peek: null, votes: {}, cand: ids, ballot: 1, gains: null, caught: false, guessed: false };
+  S.game = { word, hint, imp: ids[rnd(ids.length)], start: first[rnd(first.length)], order: ids, i: 0, peek: null, shown: false };
+  S.lastStart = S.game.start;
   go('pass');
 }
-function count(g) {
-  const n = Object.fromEntries(g.cand.map(id => [id, 0]));
-  for (const t of Object.values(g.votes)) n[t]++;
-  const max = Math.max(...Object.values(n));
-  return { n, max, tops: g.cand.filter(id => n[id] === max) };
-}
-function finish(caught, guessed) {
-  const g = S.game;
-  if (g.gains) return;
-  g.caught = caught;
-  g.guessed = guessed;
-  g.gains = {};
-  for (const id of g.order) {
-    g.gains[id] = id === g.imp
-      ? (!caught ? 3 : guessed ? 2 : 0)
-      : (caught && !guessed ? 1 : 0) + (g.votes[id] === g.imp ? 1 : 0);
-    by(id).score += g.gains[id];
-  }
-  go('result');
-}
-function unfinish() {
-  const g = S.game;
-  for (const id of g.order) by(id).score -= g.gains[id];
-  g.gains = null;
-  go('word');
-}
-
 // ---------- Screens ----------
 const VIEWS = {
   home() {
@@ -418,10 +382,9 @@ const VIEWS = {
     <div class="line">${S.players.map((p, i) => face(p, i < n - 2 ? 1 : i === n - 2 ? 0 : -1, i === n - 2 && !shot(p))).join('')}</div>
     <ul class="list">${S.players.map((p, i) => `<li>${CREW.length ? `<button class="av" data-act="pic" data-id="${p.id}" aria-label="Change picture for ${esc(label(p))}">${face(p)}</button>` : face(p)}
       <input id="name-${p.id}" data-id="${p.id}" value="${esc(p.name)}" placeholder="Player ${i + 1}" aria-label="Name of player ${i + 1}" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next">
-      ${played ? `<span class="pts" aria-label="${pl(p.score, 'point')}">${p.score}</span>` : ''}
       ${n > MIN ? `<button class="x" data-act="remove" data-id="${p.id}" aria-label="Remove player ${i + 1}">&times;</button>` : ''}</li>`).join('')}</ul>
     <div class="two">${n < MAX ? btn('add', 'Add player', 'alt') : '<span></span>'}${btn('rules', 'How to play', 'alt')}</div>
-    ${played ? btn('reset', 'Reset scores', 'link') : ''}</div>
+    </div>
     <footer><p class="err" id="err" role="alert">${esc(error)}</p>${btn('start', played ? 'Next round' : 'Start round')}</footer>`;
   },
   pass() {
@@ -443,67 +406,27 @@ const VIEWS = {
     const g = S.game;
     return `${top('Round ' + S.round)}<div class="stage mid in"><div class="disc pale">${face(by(g.start), 1)}</div>
     <h2 tabindex="-1">${name(g.start)} goes first</h2>
-    <p>Say one word each about the secret word, going round the circle twice. Then argue about who's faking it.</p></div>
-    <footer>${btn('tovote', 'Vote now')}<div class="two">${btn('who', 'Forgot your word?', 'alt')}${btn('rules', 'How to play', 'alt')}</div></footer>`;
+    <p>Say one word each about the secret word, going round the circle twice. Then argue about who's faking it, and show the imposter when you've decided.</p></div>
+    <footer>${btn('reveal', 'Show imposter')}<div class="two">${btn('who', 'Forgot your word?', 'alt')}${btn('rules', 'How to play', 'alt')}</div></footer>`;
   },
   who() {
     return `${top('Round ' + S.round)}<div class="stage in"><h2 tabindex="-1">Who needs another look?</h2>
     ${S.game.order.map(id => `<button class="pick" data-act="peek" data-id="${id}">${face(by(id))}<span class="nm">${name(id)}</span></button>`).join('')}</div>
     <footer>${btn('unpeek', 'Go back')}</footer>`;
   },
-  votepass() {
-    const g = S.game, id = g.order[g.i];
-    return `${top(g.ballot === 2 ? 'Deciding vote' : 'Voting')}<div class="stage mid in"><div class="disc">${face(by(id))}</div>
-    <h2 tabindex="-1">Pass to ${name(id)}</h2><p>Votes are secret. Everyone else, look away.</p></div>
-    <footer>${btn('ballot', `I'm ${name(id)}, let me vote`)}</footer>`;
-  },
-  vote() {
-    const g = S.game, me = g.order[g.i];
-    return `${top(name(me) + "'s vote")}<div class="stage in"><h2 tabindex="-1" id="vh">Who's the imposter?</h2>
-    <div class="list" role="radiogroup" aria-labelledby="vh">${g.cand.filter(id => id !== me).map(id =>
-      `<button class="pick" role="radio" aria-checked="${choice === id}" data-act="choose" data-id="${id}">${face(by(id))}<span class="nm">${name(id)}</span></button>`).join('')}</div></div>
-    <footer>${btn('cast', 'Lock in vote', 'go', choice === null ? 'disabled' : '')}</footer>`;
-  },
-  tally() {
-    const g = S.game, { n, max, tops } = count(g), tie = tops.length > 1;
-    const list = [...g.cand].sort((a, b) => n[b] - n[a]);
-    return `${top(g.ballot === 2 ? 'Deciding vote' : 'Voting')}<div class="stage in">
-    <h2 tabindex="-1">${!tie ? name(tops[0]) + ' is voted out' : g.ballot === 1 ? "It's a tie" : 'Still a tie'}</h2>
-    <p>${!tie ? 'But was it really them?' : g.ballot === 1 ? 'One more vote, only between the players who tied.' : 'Nobody is voted out, so the imposter gets away.'}</p>
-    <ul class="list">${list.map(id => `<li>${face(by(id))}<div class="bar"><b>${name(id)}</b><i style="width:${n[id] / max * 100}%"></i></div><span class="pts" aria-label="${pl(n[id], 'vote')}">${n[id]}</span></li>`).join('')}</ul></div>
-    <footer>${tie && g.ballot === 1 ? btn('revote', 'Vote again') : btn('reveal', 'Reveal the imposter')}</footer>`;
-  },
-  guess() {
-    const g = S.game;
-    return `${top('Round ' + S.round)}<div class="stage mid in"><div class="disc pale">${face(by(g.imp), -1, true)}</div>
-    <h2 tabindex="-1">Caught! It was ${name(g.imp)}</h2>
-    <p>${name(g.imp)}, you get one guess. Say the secret word out loud, then show the answer.</p></div>
-    <footer>${btn('answer', 'Show the answer')}</footer>`;
-  },
-  word() {
-    const g = S.game;
-    return `${top('Round ' + S.round)}<div class="stage mid in"><div class="card"><b tabindex="-1">The word was</b>${big(g.word)}</div>
-    <h2>Did ${name(g.imp)} get it?</h2></div>
-    <footer class="two">${btn('right', 'Yes, got it')}${btn('wrong', 'No, wrong')}</footer>`;
-  },
   result() {
-    const g = S.game, list = [...g.order].sort((a, b) => by(b).score - by(a).score);
-    const { tops } = count(g), who = name(g.imp);
-    const head = !g.caught ? `${who} got away with it` : g.guessed ? `${who} stole the win` : `${who} was caught`;
-    const sub = !g.caught ? (tops.length === 1 ? `${name(tops[0])} was innocent. ${who} was the imposter.` : `The vote was tied. ${who} was the imposter.`)
-      : g.guessed ? 'Voted out, but guessed the word.' : 'Voted out, and guessed the word wrong.';
-    return `<div class="stage in"><div class="line">${g.order.map(id => face(by(id), 0, id === g.imp)).join('')}</div>
-    <h2 tabindex="-1">${head}</h2><p>${sub}</p>
-    <div class="slab"><span>The word</span><span class="word">${esc(g.word)}</span></div>
-    <ul class="list">${list.map(id => `<li>${face(by(id), 0, id === g.imp)}<span class="nm">${name(id)}</span>${g.gains[id] ? `<span class="gain">+${g.gains[id]}</span>` : ''}<span class="pts" aria-label="${pl(by(id).score, 'point')} in total">${by(id).score}</span></li>`).join('')}</ul>
-    ${g.caught ? btn('undo', 'Tapped the wrong answer? Change it', 'link') : ''}</div>
-    <footer>${btn('next', 'Next round')}${btn('home', 'Change players', 'alt')}</footer>`;
+    const g = S.game, who = name(g.imp);
+    return `${top('Round ' + S.round, g.shown)}<div class="stage mid in"><div class="disc pale">${face(by(g.imp), -1, true)}</div>
+    <h2 tabindex="-1">${who} was the imposter</h2>
+    ${g.shown ? `<div class="slab"><span>The word was</span><span class="word">${esc(g.word)}</span></div>`
+      : `<p>${who}, you get one guess at the word before it's shown.</p>`}</div>
+    <footer>${g.shown ? btn('next', 'Next round') + btn('home', 'Change players', 'alt') : btn('word', 'Show the word')}</footer>`;
   }
 };
 
 function render(focus = true) {
   const s = S.screen, g = S.game;
-  const id = s === 'pass' || s === 'card' ? g.peek ?? g.order[g.i] : s === 'votepass' || s === 'vote' ? g.order[g.i] : null;
+  const id = s === 'pass' || s === 'card' ? g.peek ?? g.order[g.i] : null;
   document.body.style.setProperty('--bg', id === null ? '#ffd02e' : COLS[by(id).c]);
   app.innerHTML = VIEWS[s]();
   if (focus) { scrollTo(0, 0); app.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true }); }
@@ -512,7 +435,6 @@ function render(focus = true) {
 // Ignore taps just after a screen changes, so a double tap can't skip someone's word or expose the next one.
 function go(screen) {
   S.screen = screen;
-  choice = null;
   error = '';
   lock = performance.now() + 450;
   render();
@@ -530,16 +452,16 @@ const ACTS = {
   add() {
     if (S.players.length >= MAX) return;
     const c = COLS.findIndex((_, i) => !S.players.some(p => p.c === i));
-    S.players.push({ id: S.nextId++, name: '', score: 0, c, pic: null });
+    S.players.push({ id: S.nextId++, name: '', c, pic: null });
     error = '';
     render(false);
     $('#name-' + S.players.at(-1).id).focus();
   },
   remove(id) {
     if (S.players.length <= MIN) return;
-    const drop = () => { S.players = S.players.filter(p => p.id !== id); error = ''; render(false); };
-    const p = by(id);
-    p.score ? confirmBox(`Remove ${label(p)}?`, `They'll lose their ${pl(p.score, 'point')}.`, 'Remove', drop) : drop();
+    S.players = S.players.filter(p => p.id !== id);
+    error = '';
+    render(false);
   },
   // Tap a picture to swap it for the next free photo, or a character.
   pic(id) {
@@ -547,13 +469,6 @@ const ACTS = {
     p.pic = opts[(opts.indexOf(p.pic ?? null) + 1) % opts.length];
     render(false);
     app.querySelector(`.av[data-id="${id}"]`).focus();
-  },
-  reset() {
-    confirmBox('Reset scores?', 'Everyone goes back to zero.', 'Reset scores', () => {
-      S.players.forEach(p => p.score = 0);
-      S.round = 0;
-      render(false);
-    });
   },
   start() {
     const seen = new Set();
@@ -571,7 +486,7 @@ const ACTS = {
     newRound();
   },
   scrap() {
-    confirmBox('Scrap this round?', "Nobody scores, and the word won't come up again until you've been through the rest.", 'Scrap round', () => {
+    confirmBox('Scrap this round?', "The word won't come up again until you've been through the rest.", 'Scrap round', () => {
       S.game = null;
       S.round--;
       go('home');
@@ -587,36 +502,8 @@ const ACTS = {
   who() { go('who'); },
   peek(id) { S.game.peek = id; go('pass'); },
   unpeek() { S.game.peek = null; go('clues'); },
-  tovote() { S.game.i = 0; S.game.votes = {}; go('votepass'); },
-  ballot() { go('vote'); },
-  choose(id) {
-    choice = id;
-    app.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-checked', +b.dataset.id === id));
-    app.querySelector('[data-act=cast]').disabled = false;
-  },
-  cast() {
-    const g = S.game;
-    if (choice === null) return;
-    g.votes[g.order[g.i]] = choice;
-    g.i++;
-    go(g.i < g.order.length ? 'votepass' : 'tally');
-  },
-  revote() {
-    const g = S.game;
-    g.cand = count(g).tops;
-    g.ballot = 2;
-    g.votes = {};
-    g.i = 0;
-    go('votepass');
-  },
-  reveal() {
-    const g = S.game, { tops } = count(g);
-    tops.length === 1 && tops[0] === g.imp ? go('guess') : finish(false, false);
-  },
-  answer() { go('word'); },
-  right() { finish(true, true); },
-  wrong() { finish(true, false); },
-  undo() { unfinish(); },
+  reveal() { go('result'); },
+  word() { S.game.shown = true; go('result'); },
   next() { newRound(); },
   home() { S.game = null; go('home'); }
 };
@@ -648,10 +535,18 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && S.screen === 'card') go('pass');
 });
 
+// Rounds saved in the older voting version pick up from the clues.
+const update = s => {
+  if (s?.game && s.screen === 'result' && s.game.gains) s.game.shown = true;
+  if (s?.game && ['votepass', 'vote', 'tally', 'guess', 'word'].includes(s.screen)) s.screen = 'clues';
+  return s;
+};
 const good = s => s && Array.isArray(s.players) && s.players.length >= MIN && VIEWS[s.screen] && (s.game || s.screen === 'home');
 function start(d) {
   let old = null;
   try { old = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  update(d);
+  update(old);
   S = good(d) ? d : good(old) ? old : fresh();
   // Games saved before photos existed: match by name, then fill any unnamed players.
   if (CREW.length && S.players.every(p => p.pic === undefined)) {
