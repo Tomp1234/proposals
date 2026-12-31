@@ -666,6 +666,8 @@ function start(d) {
       free.delete(p.pic);
     }
   }
+  // A corrected spelling in crew.js replaces the old one, but not a name someone typed.
+  for (const p of S.players) if (CREW[p.pic]?.was && p.name === CREW[p.pic].was) p.name = CREW[p.pic].name;
   if (S.screen === 'card') S.screen = 'pass';
   render(false);
 }
