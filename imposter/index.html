@@ -499,7 +499,7 @@ const SHAPES = [
 
 const CREW = window.CREW || [];
 // Load every photo up front so faces don't pop in late.
-const photos = CREW.map(c => Object.assign(new Image(), { src: c.photo }));
+const photos = CREW.filter(c => c.photo).map(c => Object.assign(new Image(), { src: c.photo }));
 const $ = s => document.querySelector(s);
 const app = $('#app'), rules = $('#rules'), ask = $('#ask');
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -512,8 +512,8 @@ const rnd = n => {
 };
 
 const fresh = () => ({
-  players: [1, 2, 3, 4].map(id => ({ id, name: CREW[id - 1]?.name ?? '', c: id - 1, pic: CREW[id - 1] ? id - 1 : null })),
-  nextId: 5, used: [], off: [], mute: false, round: 0, screen: 'home', game: null });
+  players: Array.from({ length: Math.max(4, CREW.length) }, (_, i) => i + 1).map(id => ({ id, name: CREW[id - 1]?.name ?? '', c: id - 1, pic: CREW[id - 1] ? id - 1 : null })),
+  nextId: Math.max(4, CREW.length) + 1, crew: CREW.length, used: [], off: [], mute: false, round: 0, screen: 'home', game: null });
 let S = fresh(), error = '', lock = 0, timer = 0, clip = 0, onYes = null;
 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -698,7 +698,7 @@ const ACTS = {
   },
   // Tap a picture to swap it for the next free photo, or a character.
   pic(id) {
-    const p = by(id), opts = [null, ...CREW.keys()].filter(k => k === null || !S.players.some(q => q !== p && q.pic === k));
+    const p = by(id), opts = [null, ...CREW.keys()].filter(k => k === null || k === p.pic || CREW[k].photo && !S.players.some(q => q !== p && q.pic === k));
     p.pic = opts[(opts.indexOf(p.pic ?? null) + 1) % opts.length];
     render(false);
     app.querySelector(`.av[data-id="${id}"]`).focus();
@@ -812,6 +812,14 @@ function start(d) {
       free.delete(p.pic);
     }
   }
+  // Anyone added to crew.js since this game was saved joins from the next round.
+  for (let k = S.crew ?? 4; k < CREW.length; k++) {
+    if (S.players.some(p => p.pic === k)) continue;
+    const same = S.players.find(p => p.pic == null && p.name.trim().toLowerCase() === CREW[k].name.toLowerCase());
+    if (same) same.pic = k;
+    else if (S.players.length < MAX) S.players.push({ id: S.nextId++, name: CREW[k].name, c: COLS.findIndex((_, i) => !S.players.some(p => p.c === i)), pic: k });
+  }
+  S.crew = CREW.length;
   // A corrected spelling in crew.js replaces the old one, but not a name someone typed.
   for (const p of S.players) if (CREW[p.pic]?.was && p.name === CREW[p.pic].was) p.name = CREW[p.pic].name;
   S.off = (S.off ?? []).filter(n => PACKS.some(k => k.name === n));
