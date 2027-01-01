@@ -588,7 +588,7 @@ const VIEWS = {
     <div class="card"><b tabindex="-1" id="role"${imp ? ' class="imp"' : ''}>${imp ? "You're the imposter" : 'You know the word'}</b>
     ${big(imp ? g.hint : g.word)}
     <p>${imp ? "That's only a hint. Blend in and work out the real word." : "That's the secret word. Don't make it too obvious."}</p></div></div>
-    <footer>${btn('hide', 'Hide it')}</footer>`;
+    <footer>${btn('hide', g.peek ? 'Hide it' : g.i < g.order.length - 1 ? 'Next player' : 'Hide and start')}</footer>`;
   },
   clues() {
     const g = S.game, k = g.order.indexOf(g.start);
